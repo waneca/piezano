@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>How to Make Great Pizza at Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ═══════════════════════════════════════════
+       COVER PAGE STYLES
+    ═══════════════════════════════════════════ */
+
+    :root {
+      --cream: #f5efe0;
+      --warm-white: #faf7f0;
+      --charcoal: #1a1714;
+      --deep-brown: #2c1f0e;
+      --rust: #b8460f;
+      --gold: #c9922a;
+      --gold-light: #e8b84b;
+      --muted: #7a6a55;
+    }
+
+    html, body {
+      background: var(--charcoal);
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+    }
+
+    /* ── COVER WRAPPER ── */
+    .cover {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--deep-brown);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ── GRAIN OVERLAY ── */
+    .cover::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+      background-size: 180px;
+      pointer-events: none;
+      z-index: 100;
+      opacity: 0.45;
+    }
+
+    /* ── DECORATIVE BORDER ── */
+    .cover-border-frame {
+      position: absolute;
+      inset: 14px;
+      border: 1.5px solid rgba(201,146,42,0.35);
+      pointer-events: none;
+      z-index: 90;
+    }
+    .cover-border-frame::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 0.5px solid rgba(201,146,42,0.18);
+    }
+
+    /* corner ornaments */
+    .cover-corner {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      z-index: 91;
+    }
+    .cover-corner svg { width: 100%; height: 100%; }
+    .cover-corner--tl { top: 10px; left: 10px; }
+    .cover-corner--tr { top: 10px; right: 10px; transform: scaleX(-1); }
+    .cover-corner--bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
+    .cover-corner--br { bottom: 10px; right: 10px; transform: scale(-1); }
+
+    /* ── COVER CONTENT ── */
+    .cover-content {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 60px 40px;
+      text-align: center;
+    }
+
+    /* ── TOP LABEL ── */
+    .top-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(9px, 1.1vw, 13px);
+      letter-spacing: 0.38em;
+      color: var(--gold);
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.3s;
+      margin-bottom: 28px;
+    }
+
+    /* ── DIVIDER ── */
+    .cover-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: min(440px, 80vw);
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.5s;
+      margin-bottom: 28px;
+    }
+    .cover-divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+    .cover-divider-ornament {
+      color: var(--gold);
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    /* ── HERO IMAGE CLUSTER ── */
+    .hero-cluster {
+      position: relative;
+      width: min(420px, 85vw);
+      height: min(320px, 60vw);
+      margin-bottom: 36px;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.7s;
+    }
+    .hero-img {
+      position: absolute;
+      border: 3px solid rgba(201,146,42,0.6);
+      box-shadow: 0 8px 40px rgba(0,0,0,0.7), 0 2px 8px rgba(201,146,42,0.2);
+      object-fit: cover;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .hero-img:hover {
+      transform: scale(1.04) rotate(0deg) !important;
+      box-shadow: 0 16px 60px rgba(0,0,0,0.8), 0 4px 16px rgba(201,146,42,0.4);
+      z-index: 20;
+    }
+    .hi-1 { width: 58%; height: 75%; top: 12%; left: 21%; z-index: 3; border-radius: 3px; }
+    .hi-2 { width: 44%; height: 52%; top: 0; left: 0; z-index: 2; border-radius: 3px; transform: rotate(-4deg); }
+    .hi-3 { width: 42%; height: 50%; bottom: 0; right: 0; z-index: 4; border-radius: 3px; transform: rotate(3.5deg); }
+    .hi-4 { width: 36%; height: 44%; top: 2%; right: 0; z-index: 1; border-radius: 3px; transform: rotate(6deg); opacity: 0.85; }
+
+    /* ── TITLE BLOCK ── */
+    .cover-title-group {
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.9s;
+    }
+    .title-how {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(18px, 3.5vw, 30px);
+      color: var(--gold-light);
+      letter-spacing: 0.12em;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .title-main {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(38px, 8vw, 86px);
+      color: var(--cream);
+      line-height: 0.92;
+      letter-spacing: -0.01em;
+      display: block;
+      text-shadow: 0 4px 32px rgba(0,0,0,0.6);
+    }
+    .title-main em {
+      color: var(--gold);
+      font-style: italic;
+    }
+    .title-sub {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-style: italic;
+      font-size: clamp(22px, 4.5vw, 48px);
+      color: var(--cream);
+      opacity: 0.82;
+      display: block;
+      margin-top: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── TAGLINE ── */
+    .cover-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(13px, 1.8vw, 18px);
+      color: var(--cream);
+      letter-spacing: 0.08em;
+      max-width: 380px;
+      line-height: 1.7;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 1.1s;
+      margin-bottom: 30px;
+    }
+
+    .cover-divider-2 {
+      margin-bottom: 24px;
+      animation-delay: 1.2s;
+    }
+
+    /* ── FEATURE PILLS ── */
+    .cover-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      max-width: 480px;
+      margin-bottom: 36px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 1.3s;
+    }
+    .pill {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(9px, 1.1vw, 12px);
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      border: 1px solid rgba(201,146,42,0.4);
+      padding: 6px 16px;
+      border-radius: 0;
+      background: rgba(201,146,42,0.06);
+    }
+
+    /* ── PHOTO STRIP ── */
+    .photo-strip {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 36px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 1.4s;
+    }
+    .strip-img {
+      width: clamp(55px, 9vw, 80px);
+      height: clamp(55px, 9vw, 80px);
+      object-fit: cover;
+      border: 1.5px solid rgba(201,146,42,0.4);
+      filter: saturate(0.8) brightness(0.9);
+      transition: filter 0.3s, transform 0.3s;
+    }
+    .strip-img:hover {
+      filter: saturate(1.1) brightness(1.05);
+      transform: translateY(-3px);
+    }
+
+    /* ── AUTHOR ── */
+    .cover-author-block {
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 1.55s;
+    }
+    .author-by {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(11px, 1.4vw, 14px);
+      color: var(--gold-light);
+      letter-spacing: 0.2em;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .author-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(16px, 2.4vw, 24px);
+      color: var(--gold-light);
+      letter-spacing: 0.15em;
+    }
+
+    /* ── PUBLISHER ── */
+    .cover-publisher {
+      position: absolute;
+      bottom: 28px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      z-index: 10;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(8px, 1vw, 11px);
+      letter-spacing: 0.5em;
+      color: var(--gold-light);
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 1.8s;
+      white-space: nowrap;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 480px) {
+      .hi-4 { display: none; }
+      .hero-cluster { height: min(260px, 68vw); }
+    }
+
+    /* ═══════════════════════════════════════════
+       INTERIOR / BOOK STYLES
+    ═══════════════════════════════════════════ */
+
+    .book-wrapper {
+      background-color: #e6d9c8;
+      background-image: radial-gradient(circle at 10% 20%, rgba(255,245,235,0.4) 0%, transparent 30%);
+      font-family: 'Georgia', 'Times New Roman', Times, serif;
+      line-height: 1.6;
+      color: #2e241e;
+      padding: 2rem 1rem;
+    }
+
+    .book {
+      max-width: 1000px;
+      margin: 0 auto;
+      background-color: #fffaf3;
+      background-image: linear-gradient(145deg, #fff6ed 0%, #fef7e9 100%);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15), 0 5px 15px rgba(0, 0, 0, 0.1);
+      border-radius: 8px 8px 12px 12px;
+      padding: 3rem 2.5rem;
+      position: relative;
+      border: 1px solid #e2cfb5;
+    }
+
+    .book::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJmIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjc0IiBudW1PY3RhdmVzPSIzIiAvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNmKSIgb3BhY2l0eT0iMC4wMjUiIC8+PC9zdmc+');
+      opacity: 0.3;
+      pointer-events: none;
+      border-radius: inherit;
+    }
+
+    .book-wrapper img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      box-shadow: 0 8px 18px rgba(100, 60, 20, 0.15);
+      margin: 2rem auto;
+      border: 1px solid #ebc7a4;
+      transition: transform 0.2s ease;
+    }
+                                                                                                                                                 
+/* More specific selector to override any conflicts */
+.book-wrapper .float-right {
+  float: right;
+  margin: 0 0 1.2rem 2rem !important;  /* 2rem left margin */
+  max-width: 45%;
+}
+
+.book-wrapper .float-left {
+  float: left;
+  margin: 0 2rem 1.2rem 0 !important;  /* 2rem right margin */
+  max-width: 45%;
+}
+
+.book-wrapper .center-img {
+  clear: both;
+  display: block;
+  max-width: 100% !important;    /* Override any 45% constraint */
+  width: fit-content;
+  margin: 2rem auto !important;  /* Center with vertical spacing */
+  float: none !important;        /* Ensure no float */
+}
+
+/* Responsive override */
+@media (max-width: 700px){
+  .book-wrapper .float-right,
+  .book-wrapper .float-left {
+    float: none;
+    max-width: 100%;
+    margin: 1.5rem auto !important;
+  }
+}
+
+    .book-wrapper h1, .book-wrapper h2, .book-wrapper h3 {
+      font-family: 'Avenir', 'Helvetica Neue', 'Arial', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #743f1a;
+    }
+
+    .book-wrapper h1 {
+      font-size: 3rem;
+      text-align: center;
+      margin-bottom: 0.25rem;
+      text-transform: uppercase;
+      word-spacing: 0.1em;
+      border-bottom: 3px double #d4a373;
+      padding-bottom: 0.5rem;
+      line-height: 1.2;
+      color: #5a3e2b;
+      text-shadow: 2px 2px 0 rgba(232, 186, 136, 0.3);
+    }
+
+    .book-author {
+      text-align: center;
+      font-size: 1.3rem;
+      font-style: italic;
+      color: #8b5e3c;
+      margin-top: -0.2rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px dashed #cfa67b;
+      padding-bottom: 0.8rem;
+    }
+
+    .book-wrapper h2 {
+      font-size: 2rem;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      border-left: 12px solid #c45d2c;
+      padding-left: 1rem;
+      background: linear-gradient(to right, #fae8db, transparent);
+    }
+
+    .book-wrapper h3 {
+      font-size: 1.5rem;
+      margin: 1.8rem 0 0.8rem 0;
+      color: #9d5338;
+      border-bottom: 1px dotted #dbaa7c;
+      padding-bottom: 0.3rem;
+    }
+
+    .small-head {
+      font-family: 'Avenir', sans-serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: #b4582c;
+      margin: 1.5rem 0 0.25rem 0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .book-wrapper p, .book-wrapper li, .book-wrapper blockquote {
+      margin-bottom: 1rem;
+      font-size: 1.05rem;
+    }
+
+    .book-wrapper p {
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .dropcap::first-letter {
+      font-size: 3.8em;
+      float: left;
+      line-height: 0.8;
+      margin-right: 0.1rem;
+      font-weight: 700;
+      color: #b1582b;
+      font-family: 'Times New Roman', serif;
+      text-shadow: 2px 2px 2px rgba(185, 100, 40, 0.2);
+    }
+
+    .description-box {
+      background-color: #f5e5d5;
+      padding: 1.5rem 2rem;
+      border-radius: 50px 8px 50px 8px;
+      font-size: 1.1rem;
+      margin: 2rem 0;
+      border: 1px solid #dbb58b;
+      box-shadow: inset 0 1px 5px #ffe1c6;
+    }
+
+    .description-box strong {
+      color: #9b4a1d;
+      font-size: 1.2rem;
+    }
+
+    .book-wrapper ul, .book-wrapper ol {
+      margin: 1rem 0 1.5rem 2rem;
+    }
+
+    .book-wrapper li {
+      margin-bottom: 0.4rem;
+    }
+
+    .testimonial-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .testimonial {
+      flex: 1 1 250px;
+      background: #fcf3e9;
+      border-radius: 30px 8px 30px 8px;
+      padding: 1.5rem 1.2rem;
+      box-shadow: 0 4px 10px rgba(160, 100, 40, 0.15);
+      border: 1px solid #ebc8ab;
+      font-style: italic;
+      position: relative;
+    }
+
+    .testimonial::before {
+      content: "";
+      font-size: 4rem;
+      font-family: Georgia;
+      color: #cb8b5c;
+      opacity: 0.4;
+      position: absolute;
+      top: -0.2rem;
+      left: 0.2rem;
+    }
+
+    .testimonial p {
+      margin-bottom: 0.5rem;
+    }
+
+    .testimonial .name {
+      font-style: normal;
+      font-weight: bold;
+      color: #81411e;
+      text-align: right;
+      border-top: 1px dashed #bf936b;
+      padding-top: 0.5rem;
+    }
+
+    .key-concepts {
+      background: #f1e1d1;
+      padding: 2rem;
+      border-radius: 20px;
+      margin: 2rem 0;
+      border: 1px solid #c9a77d;
+    }
+
+    .key-concepts ol {
+      list-style: none;
+      counter-reset: concept-counter;
+      margin-left: 0;
+    }
+
+    .key-concepts li {
+      counter-increment: concept-counter;
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+      padding-left: 2.5rem;
+      position: relative;
+    }
+
+    .key-concepts li::before {
+      content: counter(concept-counter);
+      background-color: #c45d2c;
+      color: white;
+      font-weight: bold;
+      width: 1.8rem;
+      height: 1.8rem;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 1rem;
+      font-family: Arial;
+    }
+
+    .book-wrapper blockquote {
+      background: #f1dbc9;
+      padding: 0.8rem 1.8rem;
+      border-left: 8px solid #c45d2c;
+      font-style: italic;
+      margin: 1.8rem 0;
+      border-radius: 0 30px 30px 0;
+      color: #38271c;
+    }
+
+    .book-wrapper blockquote p {
+      margin-bottom: 0.2rem;
+    }
+
+    .tip-box {
+      background-color: #faefe3;
+      border: 1px solid #dab07f;
+      padding: 1rem 2rem;
+      border-radius: 16px;
+      margin: 1.5rem 0;
+      box-shadow: 0 3px 8px rgba(184, 116, 41, 0.1);
+      overflow: hidden;
+    }
+
+    .tip-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .toc {
+      columns: 2;
+      column-gap: 3rem;
+      list-style: none;
+      margin: 1.5rem 0 2rem 0;
+      background: #fff0e3;
+      padding: 1.5rem 2rem;
+      border-radius: 30px;
+    }
+
+    .toc li {
+      break-inside: avoid;
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+      border-bottom: 1px dotted #cfa27b;
+      padding-bottom: 0.3rem;
+    }
+
+    .toc a {
+      text-decoration: none;
+      color: #5a3a24;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .toc a:hover {
+      color: #b35327;
+    }
+
+    .care-list {
+      background: #fae7d9;
+      border-radius: 12px;
+      padding: 1.2rem 1.2rem 1.2rem 2.5rem;
+    }
+
+    .book-wrapper hr {
+      border: none;
+      border-top: 2px dotted #d9b48f;
+      margin: 2rem 0;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 1rem;
+      color: #7b5a3f;
+      border-top: 1px solid #d7b48c;
+      padding-top: 2rem;
+      margin-top: 2.5rem;
+    }
+
+    .small-print {
+      font-size: 0.9rem;
+      color: #5d4b38;
+      background: #f0e3d6;
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+    }
+
+    .inline-quote {
+      font-style: italic;
+      color: #8e4d29;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       COVER PAGE (index 2)
+  ═══════════════════════════════════════════ -->
+  <section class="cover">
+
+    <div class="cover-border-frame"></div>
+
+    <!-- corner ornaments -->
+    <div class="cover-corner cover-corner--tl">
+      <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 26 L2 2 L26 2" stroke="#c9922a" stroke-width="1.2" opacity="0.7"/>
+        <path d="M2 14 Q2 8 8 8 Q14 8 14 2" stroke="#c9922a" stroke-width="0.6" opacity="0.4" fill="none"/>
+        <circle cx="2" cy="2" r="2" fill="#c9922a" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="cover-corner cover-corner--tr">
+      <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 26 L2 2 L26 2" stroke="#c9922a" stroke-width="1.2" opacity="0.7"/>
+        <path d="M2 14 Q2 8 8 8 Q14 8 14 2" stroke="#c9922a" stroke-width="0.6" opacity="0.4" fill="none"/>
+        <circle cx="2" cy="2" r="2" fill="#c9922a" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="cover-corner cover-corner--bl">
+      <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 26 L2 2 L26 2" stroke="#c9922a" stroke-width="1.2" opacity="0.7"/>
+        <path d="M2 14 Q2 8 8 8 Q14 8 14 2" stroke="#c9922a" stroke-width="0.6" opacity="0.4" fill="none"/>
+        <circle cx="2" cy="2" r="2" fill="#c9922a" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="cover-corner cover-corner--br">
+      <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 26 L2 2 L26 2" stroke="#c9922a" stroke-width="1.2" opacity="0.7"/>
+        <path d="M2 14 Q2 8 8 8 Q14 8 14 2" stroke="#c9922a" stroke-width="0.6" opacity="0.4" fill="none"/>
+        <circle cx="2" cy="2" r="2" fill="#c9922a" opacity="0.6"/>
+      </svg>
+    </div>
+
+    <div class="cover-content">
+
+      <p class="top-label">A Home Cook's Complete Guide</p>
+
+      <div class="cover-divider">
+        <div class="cover-divider-line"></div>
+        <span class="cover-divider-ornament">✦</span>
+        <div class="cover-divider-line"></div>
+      </div>
+
+      <!-- hero image collage -->
+      <div class="hero-cluster" role="img" aria-label="Pizza photography collage">
+        <img class="hero-img hi-1" src="IMG_3486_sm_cr_ls.png" alt="A perfectly baked pizza on a screen"/>
+        <img class="hero-img hi-2" src="IMG_3477_sm_cr.png" alt="Heart-shaped pizza with toppings"/>
+        <img class="hero-img hi-3" src="IMG_3559_md_cr.png" alt="Hand holding a golden pizza slice"/>
+        <img class="hero-img hi-4" src="IMG_3468_md_cr.png" alt="Seasoned pizza screens"/>
+      </div>
+
+      <!-- title -->
+      <div class="cover-title-group">
+        <span class="title-how">How to Make</span>
+        <span class="title-main"><em>Great</em> PIZZA</span>
+        <span class="title-sub">at Home</span>
+      </div>
+
+      <p class="cover-tagline">Five simple secrets that turn a conventional oven<br>into a pizzeria — no dough-making, no fuss.</p>
+
+      <div class="cover-divider cover-divider-2">
+        <div class="cover-divider-line"></div>
+        <span class="cover-divider-ornament">◆</span>
+        <div class="cover-divider-line"></div>
+      </div>
+
+      <div class="cover-features">
+        <span class="pill">Premade Dough</span>
+        <span class="pill">Pizza Stone</span>
+        <span class="pill">Semolina Stretch</span>
+        <span class="pill">Pizza Screens</span>
+        <span class="pill">Jarred Sauces</span>
+      </div>
+
+      <!-- photo strip -->
+      <div class="photo-strip" role="img" aria-label="Process photos">
+        <img class="strip-img" src="IMG_3468_md_cr.png" alt="Pizza crust cross-section"/>
+        <img class="strip-img" src="IMG_3703_cr.png" alt="Pizza screens"/>
+        <img class="strip-img" src="IMG_3712_sm_cr.png" alt="Oven at 500°F"/>
+        <img class="strip-img" src="IMG_3714_sm_cr.png" alt="Pre-cooked pizza rounds"/>
+        <img class="strip-img" src="IMG_3477_sm_cr.png" alt="Heart shaped pizza"/>
+      </div>
+
+      <div class="cover-author-block">
+        <span class="author-by">by</span>
+        <span class="author-name">Pie Zano</span>
+      </div>
+
+    </div><!-- /.cover-content -->
+
+    <p class="cover-publisher">WAY BETTER FOOD &nbsp;·&nbsp; 2026</p>
+
+  </section><!-- /.cover -->
+
+
+  <!-- ═══════════════════════════════════════════
+       INTERIOR / BOOK CONTENT (index 1)
+  ═══════════════════════════════════════════ -->
+  <div class="book-wrapper">
+  <div class="book">
+
+    <!-- TITLE -->
+    <h1>HOW TO MAKE GREAT PIZZA AT HOME</h1>
+    <p class="book-author">by Pie Zano</p>
+
+    <!-- DESCRIPTION -->
+    <div class="description-box">
+        <p>This book is a friendly, confidence-boosting companion for anyone who loves the idea of homemade pizza but doesn't want the process to feel intimidating or time-consuming. Rather than overwhelming the reader with complicated recipes or specialty ingredients, it gently emphasizes simple techniques that make a real difference.</p>
+        <p>Home cooks will appreciate the thoughtful guidance on working with premade store-bought dough and transforming it into something light, airy, and praise-worthy. Practical tips include using semolina flour to make stretching easier and using jarred sauces for convenience, variety, and cost savings. The author doesn't recommend expensive or complicated ingredients or equipment, instead showing how a well seasoned pizza screen, paired with an inexpensive pizza stone can transform a conventional oven to produce delicious pizza equal to any pizzeria's offering.</p>
+        <p>"How to Make Great Pizza at Home" empowers home cooks to make consistently delicious pizza with minimal effort, helping them enjoy the process as much as the final slice.</p>
+    </div>
+
+    <!-- Image 1: finished pizza -->
+    <img src="IMG_3559_md_cr.png"
+         alt="pizza fresh from the oven"
+         width="618" height="382"
+         loading="lazy"
+         class="center-img">
+
+    <!-- COPYRIGHT & DISCLAIMER -->
+    <div class="small-print">
+        <p><strong>COPYRIGHT &amp; DISCLAIMER</strong></p>
+        <p>Copyright © 2026 by Way Better Food. All rights reserved.</p>
+        <p>No part of this publication may be reproduced, distributed, or transmitted in any form or by any means, including photocopying, recording, or other electronic or mechanical methods, without the prior written permission of the publisher, except in the case of brief quotations embodied in critical reviews and certain other noncommercial uses permitted by copyright law.</p>
+        <p><strong>Disclaimer:</strong> The recipes and techniques in this book are based on the author's personal experience and research. Always exercise caution when working with hot ovens and equipment. The author and publisher assume no responsibility for any injuries or damages that may result from following the instructions in this book.</p>
+    </div>
+
+    <h2>HOW TO USE THIS COOKBOOK</h2>
+    <p>This isn't just a collection of recipes—it's a system. Each chapter builds upon the last, teaching you not just what to do, but why it works. Read through the entire book once before starting, then return to individual chapters as you refine your technique.</p>
+
+    <h2>SHOUTOUTS</h2>
+    <p>A special thanks to the pizza community online who generously share their failures and successes. To all of the home bakers who proved that great pizza doesn't require a wood-fired oven. And to everyone who believes that the best meals are made at home with your own hands.</p>
+
+    <h2>TESTIMONIALS</h2>
+    <div class="testimonial-grid">
+        <div class="testimonial">
+            <p>"I've tried dozens of pizza recipes, but this method finally gave me that perfect crispy-yet-chewy crust I've been chasing for years."</p>
+            <p class="name">— Sarah M., Home Cook</p>
+        </div>
+        <div class="testimonial">
+            <p>"As someone who thought great pizza was impossible without a pizza oven, this book proved me wrong. My family now requests homemade pizza every Friday night."</p>
+            <p class="name">— David T., Weekend Chef</p>
+        </div>
+        <div class="testimonial">
+            <p>"The five secrets sound simple, but they work. I went from soggy disappointments to restaurant-quality pizzas in just three attempts. This book pays for itself after the first successful pizza night."</p>
+            <p class="name">— Jennifer K., Busy Parent</p>
+        </div>
+    </div>
+
+    <h2>TABLE OF CONTENTS</h2>
+    <ul class="toc">
+        <li>Chapter 1: WHY YOU CAN MAKE GREAT PIZZA AT HOME</li>
+        <li>Chapter 2: USE PREMADE PIZZA DOUGH AND LET IT PROOF</li>
+        <li>Chapter 3: USE A PIZZA STONE AND HIGH OVEN TEMPERATURE</li>
+        <li>Chapter 4: DOUGH STRETCHING WITH SEMOLINA</li>
+        <li>Chapter 5: PIZZA SCREENS</li>
+        <li>Chapter 6: JARRED SAUCES</li>
+        <li>Chapter 7: EVERY THING ELSE</li>
+    </ul>
+
+    <h2>WHO THIS BOOK IS FOR</h2>
+    <ul>
+        <li>Home cooks frustrated with disappointing pizza results</li>
+        <li>Parents who want to make pizza night special</li>
+        <li>Anyone who's intimidated by pizza-making and wants a clear, simple approach</li>
+        <li>Enthusiastic beginners ready to learn a reliable system</li>
+    </ul>
+    <p>This isn't a book about artisanal flour types or the philosophy of Neapolitan pizza. You won't find recipes requiring ingredients you can't pronounce or equipment that costs more than your oven. There's no gatekeeping, no pretension, no assumption of skills, available time or access to a professional kitchen. Clear explanations of what works and why. Practical techniques you can implement immediately. Honest assessments of shortcuts that save time without sacrificing quality. Troubleshooting advice for common problems. And above all, a system that builds your confidence with each successful pizza.</p>
+
+    <div class="key-concepts">
+        <h3 style="margin-top:0; border-bottom: none; color:#5a3e2b;">KEY CONCEPTS AT A GLANCE</h3>
+        <ol>
+            <li><strong>Use premade raw pizza dough and let it proof</strong> – Skip the mixing and kneading; focus on proper proofing for superior texture</li>
+            <li><strong>Use a pizza stone for proper cooking heat</strong> – Transform your home oven into a professional pizza environment</li>
+            <li><strong>Use semolina flour for stretching the dough</strong> – Prevent sticking and gives a crispy finish to your dough</li>
+            <li><strong>Use seasoned pizza screens for a perfect crust</strong> – Achieve even cooking and easy handling</li>
+            <li><strong>Use jarred sauces—it's less expensive and tastes great</strong> – Save time and money without compromise</li>
+        </ol>
+        <p>Together, they form a complete system that works reliably, pizza after pizza.</p>
+    </div>
+
+    <h2>YOUR FIRST PIZZA WILL NOT BE PERFECT</h2>
+    <p>Let me save you some anxiety: your first attempt will probably have issues. Maybe the crust will be slightly uneven. Perhaps you'll use too much sauce. The toppings might slide a bit. This is normal and expected.</p>
+    <p>But here's what will also be true: it will taste better than you expect. It will give you insights into what to adjust next time. And with each pizza, you'll get noticeably better. By your third or fourth attempt, you'll produce something that genuinely rivals your favorite pizzeria.</p>
+
+    <h2>THE PROMISE OF THIS BOOK</h2>
+    <p>If you follow the system outlined in these pages, you will make great pizza at home. Not "good for homemade" pizza. Not "almost as good as takeout" pizza. Actually great pizza that you'll be proud to serve and excited to eat.</p>
+    <p>The equipment investment is modest. The ingredients are affordable and accessible. The techniques are straightforward. All that's required is your willingness to learn the system and apply it consistently.</p>
+
+    <!-- CHAPTER 1 -->
+    <h2>Chapter 1<br>WHY YOU CAN MAKE GREAT PIZZA AT HOME</h2>
+    <p>It just isnt true that great pizza requires specialized equipment, professional training, or years of experience. That you need a wood-fired oven reaching 900°F. That you must make your dough from scratch and source imported Italian flour. That homemade pizza will always be "pretty good, considering." I'm here to tell you that's nonsense. The truth is far simpler and far more empowering: By following a few key principles, using basic equipment, and a conventional home oven, you can produce restaurant-quality pizza that will make your family and friends wonder why they ever ordered delivery. I know this because I've done it hundreds of times. I've also failed at times with soggy centers, burnt crusts, toppings sliding into a sad pile, dough that refused to cooperate, etc. But every mistake taught me something, and eventually, a pattern emerged. Five fundamental principles that, when followed together, produce consistent, delicious results.</p>
+    <img src="IMG_3477_sm_cr.png"
+         alt="Home cook stretching pizza dough on wooden board"
+         width="300" height="185"
+         loading="lazy"
+         class="float-right">
+    <p>This book isn't about perfection. It's about reliable excellence using practical methods. I'm not a professional chef or a pizza purist. I'm a home cook who got tired of disappointing pizzas and decided to figure out what actually works in a regular kitchen.</p>
+    <p>You'll learn a system that removes the guesswork. No more wondering if your dough is ready or if your oven is hot enough. No more debates about whether to make sauce from scratch or which cheese blend to use. The five secrets I'll share cut through the noise and give you a clear path forward.</p>
+    <p>You'll discover that the "secret" to great home-cooked pizza isn't secret at all-it's knowledge applied correctly. Premade dough that's properly proofed outperforms rushed homemade dough. A pizza stone transforms your oven into a proper baking environment. Semolina flour makes stretching effortless. Jarred sauce saves time and money without sacrificing flavor. And pizza screens ensure even cooking that's nearly impossible to achieve otherwise.</p>
+    <p>These aren't five isolated tips—they're an integrated system. Each secret supports and enhances the others: Remove any one element, and the system becomes less effective. Use all five together, and you have a foolproof method for consistent, restaurant-quality results. The real secret isn't any single technique—it's understanding that great homemade pizza comes from doing several simple things correctly rather than chasing exotic ingredients or complicated methods. These five principles remove variables, eliminate common mistakes, and set you up for success every single time.</p>
+    <p>You have a conventional oven with a pizza stone and basic kitchen tools. You have access to premade dough, jarred sauce, and basic ingredients. You have this book and are willing to learn by doing. That's everything you need to transform your pizza-making from frustrating experiments into reliable success. Turn the page, and let's unlock the skills and methods that will change your pizza forever.</p>
+
+    <!-- CHAPTER 2 -->
+    <h2>Chapter 2<br>USE PREMADE PIZZA DOUGH AND LET IT PROOF</h2>
+    <p>Purchase premade pizza dough from your local grocery store, usually found in the bakery cooler, either still frozen or fully thawed. Although it is sold as ready to use, it actually isn't. The key step is to let it proof (rise) either refrigerated over several days or at room temperature over 8-12 hours. Pizza dough needs time for gluten to relax and yeast to produce carbon dioxide which creates thousands of air pockets that gives cooked dough a light and airy texture. When you make dough from scratch, you're handling the mixing and kneading. That's fine if you enjoy it, but it's not necessary for great results. Premade dough has already been mixed and kneaded by professionals with commercial equipment. It's been formulated to perform consistently. All you have to do is be patient and let the "proofing" stage complete before you use it. It's a critical step that most people skip. Using dough that has just thawed and is not proofed results in flat, tough crust that is tight, resistant, and that tears easily. But let that same dough proof properly and everything changes. It becomes soft, less sticky, and more stretchable.</p>
+
+    <img src="IMG_3612_sm.png"
+         alt="Preheated pizza stone inside home oven"
+         width="500" height="309"
+         loading="lazy"
+         class="center-img">
+
+    <div class="tip-box">
+        <img src="IMG_3635_sm_cr.png"
+             alt="Three proofed dough balls dusted with flour"
+             width="200" height="124"
+             loading="lazy"
+             class="float-left">
+        <p>I purchase frozen dough in 650g plastic bags and tie off the very top of the bag to give it a good seal and room to expand. Usually I place the dough in the refrigerator to proof. Dough will proof at refrigerator temperatures over two or three days and has a refrigerated shelf life of a week or more. Dough can also be proofed at room temperature and takes about 8-10 hours. Place the frozen or thawed dough out of direct sunlight. It should be sealed in a container or plastic bag with space for expansion. The dough ball will more than double in size as the yeast will infuse the dough with thousands of tiny air pockets. Once the dough has fully expanded, cut it into equal pieces and begin the stretching process. A proofed 650g dough ball will make four 10-inch pizzas. Keep the dough completely covered with plastic wrap until you start the stretching process.</p>
+    </div>
+    <blockquote>"Premade dough isn't inferior—it's practical. Proper proofing is the difference between fighting with your dough and working cooperatively with it. This single change will improve your results more than any other adjustment".</blockquote>
+
+    <!-- CHAPTER 3 -->
+    <h2>Chapter 3<br>USE A PIZZA STONE AND HIGH OVEN TEMPERATURE</h2>
+
+    <img src="IMG_3712_sm_cr.png"
+         alt="Home cook stretching pizza dough on wooden board"
+         width="300" height="185"
+         loading="lazy"
+         class="float-right">
+
+    <p>Why use a pizza stone? Home ovens have a fundamental problem: heat recovery. When you open the door and insert a cold pizza, the temperature drops dramatically. The oven takes time to heat back up, and during that time, your pizza sits in inadequate heat, steaming rather than baking. A pizza stone solves this by acting as a thermal mass. Once properly preheated, the stone holds heat energy. When your pizza is placed on the stone, the stored heat immediately transfers to the bottom crust, creating the rapid, intense cooking that produces crispy crusts. If you don't use a stone, the crust bakes slower and less evenly. You may find that the top surface of the dough that contacts the sauce and toppings will be undercooked even though the edge crust is overcooked. Also, your cooking time will be longer, which tends to dry the pizza. With a stone, you get higher and more even heat that fully cooks the top dough and evaporates moisture rapidly' resulting in a crispy bottom crust.</p>
+
+    <p>Why use high oven temperature? Pizza by nature is best cooked at a very high temperature. Restaurants and pizzerias use ovens that reach over 900°F. These temperatures are not practical in most home kitchen environments. Pizza will cook at lower temperature but the rule is basically "the higher the temperature the better". Higher and more evenly distributed baking environment temperatures improve the taste and texture of any pizza!</p>
+
+    <div class="tip-box">
+        <p>I use an inexpensive 13-inch pizza stone placed on the mid-level rack and preheat it by setting my oven to "Bake" at 500°F. I start baking as soon as the oven reaches temperature, making sure transfers are brief. If I have to leave the door open for more than a few seconds, I will let the oven and stone reheat before continuing baking.</p>
+    </div>
+    <img src="IMG_3703_cr.png"
+         alt="Preheated pizza stone inside home oven"
+         width="500" height="309"
+         loading="lazy"
+         class="center-img">
+    <blockquote>"A pizza stone is a small investment and well worth it. Pizza stones are inexpensive and will last for years. It's the single most important piece of equipment for home pizza success."</blockquote>
+    <p><strong>Pizza Stone Care and Maintenance:</strong></p>
+    <ul class="care-list">
+        <li>Never wash with soap (absorbs into stone and affects flavor)</li>
+        <li>Don't worry about stains—they're normal and won't affect performance</li>
+        <li>Let stone cool completely in oven before removing</li>
+        <li>Store in oven between uses (it's fine to leave it there)</li>
+        <li>Handle with care; they are glass-like and brittle.</li>
+    </ul>
+
+    <!-- CHAPTER 4 -->
+    <h2>Chapter 4<br>DOUGH STRETCHING WITH SEMOLINA</h2>
+
+    <img src="IMG_3653_sm_cr.png"
+         alt="Home cook stretching pizza dough on wooden board"
+         width="300" height="185"
+         loading="lazy"
+         class="float-left">
+
+    <p>Stretching flour should not be absorbed into the fine structure of the pizza dough but instead it should ride on the surface and provide a dry barrier that doesn't stick. The perfect solution is fine ground semolina flour which is both inexpensive and easy to find. The granular texture of semolina acts like tiny ball bearings, reducing friction between the dough and work surface. This allows the dough to slide and stretch more easily without sticking or tearing. Unlike fine, soft flour, semolina doesn't get absorbed into the dough as rapidly during stretching, maintaining its non-stick properties throughout the process. Also, semolina is less likely to burn compared to regular flour. Burnt flour tastes bitter which isn't good. Semolina flour gives pizza crust a crispy finish that complements a soft airy pizza dough interior.</p>
+    <p>Stretching pizza dough is a skill that can be easily mastered by following a few simple techniques. Using a round cutting board or prep surface that can be rotated easily, along with semolina stretching flour and properly proofed dough, will go a long way in helping you master a nice round pizza with a proper edge crust. One thing to remember is each time you fail, you will still get to eat a delicious pizza even if it's shaped like a peanut.</p>
+    <div class="small-head"></div>
+    <div class="tip-box">
+        <img src="IMG_3553_sm.png"
+             alt="Hands stretching pizza dough on semolina-dusted surface"
+             width="280" height="173"
+             loading="lazy"
+             class="float-right">
+        <p>I start with the dough portion and shape it into a ball. I pick up the dough portion by "rolling" it off of the surface. Once in my hands, I keep it moving to avoid the dough sticking to my fingers. When I am happy with the shape, I place it in the semolina flour. I then flip the ball, covering the entire surface with an even coat. Next, I start shaping the ball into a donut or bagel shape, making a thin center with a nice equal fat donut surrounding it. Once the donut is formed, I pinch and rotate with my thumb and two fingers working outward from the inside of the donut which stretches the dough evenly. I rotate and stretch the dough until it's about 75% of the finished size. At this point, you will see that one side of the dough has more semolina coating on it than the other; use this side as the bottom. I place the dough on the cutting board and push or stretch out all the remaining thick edges using the tips of my fingers. By rotating the cutting board instead of my hands you are always making the process easier. I may sprinkle a small amount of semolina during this step. Finally, I slide a pizza screen under the dough and continue building my pizza.</p>
+        <p>Slapping the dough is another stretching technique I use if, after finishing the above steps the dough is still not fully stretched. It is a very effective method but best learned by watching videos and then practicing. Also, I keep semolina flour in a sealed container and dip the doughball directly into the container then reseal it and store it for next use. One bag of semolina flour will last for dozens of pizzas.</p>
+    </div>
+    <blockquote>"There are many methods of stretching dough, experiment and go with whatever works for you."</blockquote>
+    <blockquote>"Semolina flour transforms the stretching process from a frustrating fight with sticky dough to a smooth, professional experience. Once you try it, you'll never go back to regular flour."</blockquote>
+
+    <!-- CHAPTER 5 -->
+    <h2>Chapter 5<br>PIZZA SCREENS</h2>
+
+    <img src="IMG_3714_sm_cr.png"
+         alt="Hands stretching pizza dough on semolina-dusted surface"
+         width="280" height="173"
+         loading="lazy"
+         class="float-right">
+
+    <p>Pizza screens are perforated metal pans that allow heat to reach the bottom crust while providing structure and support for easy transfers in and out of the oven. They solve multiple problems simultaneously, making the preparation and baking process easier and faster. Screens promote even heat distribution, allowing air flow to whisk away moisture resulting in a crispier pizza crust with no burnt spots or black marks.</p>
+
+    <p>Pizza screens make transfers safer and faster, keeping the heat in the oven which results in better tasting pizza. Before using a new pizza screen it needs to be seasoned, which coats the screen metal with a cooking oil residue that is a non-stick coating. You will be surprised at how well this process works. It is only done once, when the screen is new, and lasts for the life of the screen.</p>
+    <div class="tip-box">
+        <p>I keep two seasoned 10-inch pizza screens and use them for cooking fresh dough or pre-cooked dough which I call "pizza bread". Be careful to make sure there are no toppings or cheese directly on the screen when cooking pizza; screens do not need to be washed if properly used. After stretching dough, I build the pizza on the screen. I place the freshly stretched dough onto the screen and gently stretch the edges to make a nice rounded shape. When the pizza is ready for the oven, I use metal tongs that easily grab onto the pizza screen's wide edge. Tongs allow me to slide the pizza and screen onto the pizza stone in one smooth motion. This also keeps my hands away from the hot stone surface. I personally do not use oven mitts as they are awkward and slow the process.</p>
+    </div>
+    <p>If you watch anything about making pizza online, you will definitely get the impression that if you want to make pizza like a professional you need a pizza peel. I am here to tell you that a peel is hard to master, will lead to disasters, and will generally be a nuisance to use, clean and store. When cooking in a conventional home oven, a simple pizza screen eliminates the need for a peel.</p>
+    <p>Pizza screens come in several sizes, and matching your raw dough portion to the screen size is important. A 10-inch screen will accommodate a dough portion of around 150g to 170g and make a "small" pizza. A 12-inch will double that amount and make a medium, and a 14-inch will double it again (approx. 650g) and make a large pizza.</p>
+    <p>Professional pizzerias use screens for their consistency and efficiency; it's kind of a trade secret. There's no reason you shouldn't benefit from the same advantages. Pizza screens can be hard to find as very few if any retailers carry them. You can usually find a commercial supplier, such as a restaurant equipment supplier, if you're in a larger city.</p>
+    <p><strong>How to Season New Pizza Screens</strong></p>
+    <ol>
+        <li>Prior to the first use</li>
+        <li>Remove any labels and wipe clean and dry</li>
+        <li>Coat lightly with any cooking oil</li>
+        <li>Bake at 400°F for 30 minutes</li>
+        <li>Let cool, wipe excess oil</li>
+    </ol>
+    <img src="IMG_3716.JPG"
+         alt="Round seasoned pizza screen with golden patina"
+         width="400" height="247"
+         loading="lazy"
+         class="center-img">
+    <p>After seasoning, the screen develops a golden, non-stick patina, which improves with use. Never scrub this surface away; it's an effective non-stick coating that lasts.</p>
+
+    <!-- CHAPTER 6 -->
+    <h2>Chapter 6<br>JARRED SAUCES</h2>
+
+    <img src="IMG_3478_sm_cr.png"
+         alt="Hands stretching pizza dough on semolina-dusted surface"
+         width="280" height="173"
+         loading="lazy"
+         class="float-right">
+
+    <p>Buy quality jarred pasta sauce instead of making sauce from scratch or buying more expensive pizza sauces. Pizza purists will tell you that authentic pizza requires fresh tomatoes, specific varieties, and hours of simmering. They're not wrong about what works—they're wrong about what's necessary. I have nothing against using whatever pizza sauce you like, but I can say with confidence that jarred sauces make things easier. Using jarred sauces isn't cutting corners—it's making a smart choice that saves time and money without sacrificing results. Save your energy for perfecting dough stretching and topping prep, where your effort actually matters most.</p>
+    <p>Quality jarred pasta sauce offers several advantages for home pizza makers: Jarred sauce is inexpensive; one jar is enough for more than a dozen small 10-inch pizzas. Commercial sauce is formulated to perform consistently and to have the same flavor profile every time. Jarred sauce also opens new possibilities like one of my favorites, Butter Chicken Pizza, which uses butter chicken baking sauce. Jarred sauces also offer convenience, as you can stock them in your pantry and after opening they can be stored refrigerated for long periods.</p>
+    <p>Most pizza chefs will tell you they started out using too much sauce when making pizza. Too much sauce creates problems with the cooking process resulting in soggy pizza. Also sauce has a strong taste and can easily drown out all other ingredients if used too liberally.</p>
+
+    <div class="tip-box">
+        <img src="IMG_3518_sm_cr.png"
+             alt="Variety of jarred pasta sauces on counter"
+             width="250" height="154"
+             loading="lazy"
+             class="float-left">
+        <p>My go-to pizza sauce is a three-cheese tomato pasta sauce, which has a creamier or less acidic taste than other blends. On a small pizza, I use three teaspoons (3 tsp). I spread the sauce with the backside of the teaspoon and take my time to get the coverage as close to the dough edge as possible. Some recipes call for totally different sauces. I use butter chicken cooking sauce combined with a paste for butter chicken pizza. Another favorite is a 50/50 mix of mayo and Caesar dressing for a breakfast pizza. Don't be afraid to experiment as there are dozens if not hundreds of spreads and sauces.</p>
+    </div>
+    <blockquote>"This is critical: less is more. Over-saucing is a critical mistake that leads to poor results"</blockquote>
+
+    <!-- CHAPTER 7 -->
+    <h2>Chapter 7<br>EVERY THING ELSE</h2>
+    <h3>Stretching Methods</h3>
+    <p>Stretching pizza dough doesn't have to be perfect—it just needs to work. The key is keeping things simple: use semolina flour to prevent sticking, work on a surface you can rotate easily. Stretch from the center outward, rotating as you go. If you see a thin spot developing, don't panic—just pinch it back together and keep going. Do whatever works for you, whether that's using your fingertips, your knuckles, or a combination of both. Watch your dough closely as you stretch, it will tell you when it needs more time or when it's ready. If you tear a hole, repair it by pinching the edges together—it's not a disaster, it's just part of the process. The goal isn't perfection; it's getting the dough onto the screen so you can make pizza. Even oddly shaped pizzas taste delicious.</p>
+
+    <img src="IMG_3486_sm_cr_ls.png"
+         alt="Round seasoned pizza screen with golden patina"
+         width="400" height="247"
+         loading="lazy"
+         class="center-img">
+
+    <h3>Pre-cooking</h3>
+    <p>Pizza crust is one of the simplest methods to make homemade pizza faster, easier, and more flexible without sacrificing quality. By baking the dough ahead of time, you remove most of the pressure from pizza night and turn it into a quick assembly process instead of a full production. Pre-cooked dough, which I often refer to as "pizza bread", stores exceptionally well. Because the dough is already set, you can top it generously without worrying about soggy centers or uneven cooking, and you can go from craving to eating pizza in minutes. This approach is especially useful when making multiple pizzas, feeding a family, or experimenting with different topping combinations, since the same base can be finished in several ways. Pre-cooking doesn't lower the quality of the final pizza and is one of the most practical techniques for anyone who wants great pizza without being locked into a long prep window.</p>
+
+    <img src="IMG_100_md_co.png"
+         alt="Round seasoned pizza screen with golden patina"
+         width="400" height="247"
+         loading="lazy"
+         class="center-img">
+
+    <h3>Assembly and Cooking Workflow</h3>
+    <p>Work efficiently and keep things simple. Stretch your dough on semolina flour, transfer it to your seasoned pizza screen, then build your pizza right there on the screen. Apply sauce sparingly—remember, less is more—then add cheese and toppings. Use metal tongs to grab the screen's edge and slide the whole thing onto your preheated pizza stone in one smooth motion. This keeps the oven hot and your hands safe. After 8-12 minutes, use the tongs to pull the screen and pizza back out. Let it rest for a minute before slicing.</p>
+
+    <img src="IMG_3468_md_cr.png"
+         alt="Round seasoned pizza screen with golden patina"
+         width="400" height="247"
+         loading="lazy"
+         class="center-img">
+
+    <h3>Recipes and Variations</h3>
+    <p>The beauty of mastering the basics is that you can build any pizza you imagine. Start with classic combinations like margherita or pepperoni to build confidence, then branch out. Try butter chicken pizza using jarred butter chicken sauce, or breakfast pizza with a Caesar-mayo spread. The pre-cooked dough method opens even more possibilities since you can finish multiple pizzas with different toppings in minutes. Don't be afraid to experiment—even unconventional combinations work when your foundation is solid.</p>
+
+    <img src="IMG_101_md_co.png"
+         alt="Round seasoned pizza screen with golden patina"
+         width="400" height="247"
+         loading="lazy"
+         class="center-img">
+
+    <h3>Troubleshooting Common Problems</h3>
+    <p>If your crust is soggy, you're likely using too much sauce or your oven isn't hot enough. If the bottom burns before the top cooks, your stone might be too close to the heating element; move it to a higher rack. If dough won't stretch without tearing, it needs more proofing time—let it rest another 30 minutes. If toppings slide off, you've overloaded the pizza or didn't leave enough edge crust. Most problems have simple solutions, and remember: even your mistakes will still taste delicious.</p>
+
+    <h3>MOVING FORWARD</h3>
+    <p>That's it, you now have all the tools and the knowledge to make unbelievably delicious pizza in your own kitchen. Your next step is cooking and enjoying great pizza with our easy to follow process that I promise will end in delicious pizza every time. There is a pizza log at the back of this book where you can make notes, record recipes and keep track of your pizza skills. We have also provided an extensive list of online resources where you can find supplies, instruction and inspiration. I am glad if you enjoyed this book and if you have any concerns or would like to provide feedback feel free reach out</p>
+
+    <hr>
+    <div class="footer-note">
+        <p>"Love, Peace and Mother Earth"</p>
+    </div>
+
+  </div><!-- /.book -->
+  </div><!-- /.book-wrapper -->
+
+</body>
+</html>
